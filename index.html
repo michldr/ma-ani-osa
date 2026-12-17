@@ -251,7 +251,7 @@ dialog textarea{min-height:64px;resize:vertical}
 <dialog id="imp">
   <form method="dialog" id="impF">
     <h3>ייבוא מהאפליקציה הקודמת</h3>
-    <p style="margin:0;color:var(--mut);font-size:15px">באפליקציה הקודמת לחצי "העברת הנתונים לאפליקציה החדשה", ואז הדביקי כאן.</p>
+    <p style="margin:0;color:var(--mut);font-size:15px">הדרך הקלה: לחצי על קישור ההעברה שקיבלת מ־Claude, והנתונים ימולאו כאן לבד. אפשר גם להדביק כאן נתונים ידנית.</p>
     <textarea id="impT" aria-label="נתונים להדבקה"></textarea>
     <div class="btns">
       <button type="submit" class="pri">ייבוא</button>
@@ -542,6 +542,7 @@ onAuthStateChanged(auth,u=>{
   unsub=[watch('motivations',m=>M=m),watch('tasks',t=>T=t)];
   hashImport();
 });
+addEventListener('hashchange',()=>{if(uid)hashImport()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
