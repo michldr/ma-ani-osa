@@ -502,6 +502,17 @@ $('impF').addEventListener('submit',async e=>{
   }catch(x){toast('הייבוא נכשל. בדקי את החיבור ונסי שוב')}
 });
 
+async function hashImport(){
+  const h=location.hash;if(!h.startsWith('#import='))return;
+  history.replaceState(null,'',location.pathname);
+  try{
+    let b=h.slice(8).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+    const bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+    const txt=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    JSON.parse(txt);$('impT').value=txt;$('imp').showModal();
+  }catch(e){toast('לא הצלחתי לקרוא את קישור הייבוא')}
+}
+
 /* ---------- auth ---------- */
 const AERR={'auth/invalid-credential':'המייל או הסיסמה לא נכונים','auth/wrong-password':'הסיסמה לא נכונה','auth/user-not-found':'אין חשבון עם המייל הזה. אפשר ללחוץ "יצירת חשבון"','auth/email-already-in-use':'כבר יש חשבון עם המייל הזה. לחצי "כניסה"','auth/weak-password':'הסיסמה קצרה מדי, צריך לפחות 6 תווים','auth/invalid-email':'כתובת המייל לא תקינה','auth/too-many-requests':'יותר מדי ניסיונות. נסי שוב בעוד כמה דקות','auth/network-request-failed':'אין חיבור לאינטרנט'};
 const aerr=e=>{$('aerr').textContent=AERR[e?.code]||'משהו השתבש. נסי שוב'};
@@ -529,6 +540,7 @@ onAuthStateChanged(auth,u=>{
   const fail=()=>{$('status').textContent='לא הצלחתי לקרוא את הנתונים. נסי לרענן.'};
   const watch=(c,set)=>onSnapshot(collection(fs,'users',uid,c),s=>{if(s.metadata.fromCache&&!s.docs.length&&!loaded[c[0]])return;set(snapMap(s));loaded[c[0]]=true;done()},fail);
   unsub=[watch('motivations',m=>M=m),watch('tasks',t=>T=t)];
+  hashImport();
 });
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
