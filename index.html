@@ -58,7 +58,7 @@ h1{font-size:clamp(30px,8vw,40px);line-height:1.15;font-weight:800;margin:0;disp
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-top:20px}
 .sticker{all:unset;cursor:pointer;position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:22px 14px 12px;box-shadow:3px 3px 0 var(--ink);display:grid;gap:6px;transition:transform .15s}
 .sticker:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.sticker .tape{position:absolute;top:-11px;right:50%;margin-right:-30px;width:60px;height:20px;background:var(--cl);opacity:.85;transform:rotate(-4deg);border-radius:2px}
+.sticker .clip{position:absolute;top:-16px;right:18px;width:22px;height:46px;transform:rotate(8deg)}
 .sticker h2{font-size:20px;line-height:1.25;margin:0;font-weight:800}
 .sticker .why{font-size:13px;line-height:1.4;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sticker .cnt{font-size:13px;color:var(--mut);line-height:1.2}
@@ -332,7 +332,7 @@ function renderHome(){
   ms.forEach((m,i)=>{
     const s=stats(m),[c,c2]=pal(m.color);match.push(...s.vis);
     cards.push(`<button class="sticker${s.full?' full':''}${filtering()&&!s.vis.length?' dim':''}" data-go="${esc(m.id)}" style="--cl:${c};--cl2:${c2};--c:${c};--c2:${c2}">
-      <span class="tape"></span>${s.full?`<span class="badge">${DOOD[0]}</span>`:''}
+      <svg class="clip" viewBox="0 0 22 46" aria-hidden="true"><path d="M7 30V9a4 4 0 0 1 8 0v26a6 6 0 0 1-12 0V12" fill="none" stroke="#8b849c" stroke-width="2.4" stroke-linecap="round"/></svg>${s.full?`<span class="badge">${DOOD[0]}</span>`:''}
       <h2>${esc(m.name)}</h2>${m.reward?`<span class="why">${esc(m.reward)}</span>`:''}
       ${barHtml(s.pct)}
       <span class="cnt">${filtering()?`<b>${s.vis.length}</b> מתאימות עכשיו`:`<b>${s.d.length}</b> מתוך ${s.ts.length}`}</span>
