@@ -42,6 +42,9 @@ h1{font-size:clamp(30px,8vw,40px);line-height:1.15;font-weight:800;margin:0;disp
 #sum{margin:6px 0 0;color:var(--mut);font-size:15px}
 #sum b{color:var(--pen)}
 
+#home{margin-inline-start:auto;display:flex;flex:none;align-items:center;gap:4px;height:40px;padding:0 12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--skyL);box-shadow:2px 2px 0 var(--ink);font-size:15px;line-height:1}
+#ttl{cursor:pointer}
+.back{border:1.5px solid var(--ink)!important;border-radius:999px!important;padding:0 14px!important;background:#fff!important;box-shadow:2px 2px 0 var(--ink);color:var(--ink)!important;min-height:40px!important}
 /* filters */
 .filt{position:sticky;top:0;z-index:5;background:rgba(255,253,247,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1.5px dashed var(--rule)}
 .filt .w{display:flex;flex-wrap:wrap;gap:4px 14px;padding-top:6px;padding-bottom:6px}
@@ -174,7 +177,7 @@ dialog textarea{min-height:60px;resize:vertical}
 <div id="app" hidden>
 <header>
   <div class="w">
-    <h1>מה אני עושה עם עצמי</h1>
+    <h1 id="ttl">מה אני עושה עם עצמי</h1>
     <p id="sum">טוען…</p>
   </div>
 </header>
@@ -197,6 +200,7 @@ dialog textarea{min-height:60px;resize:vertical}
         <button class="chip" data-no="other" aria-pressed="false">אחר</button>
       </div>
     </div>
+    <button id="home" type="button" aria-label="לדף הבית" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>בית</span></button>
   </div>
 </div>
 
@@ -371,6 +375,7 @@ function render(){
   const m=st.view&&M.get(st.view);
   if(st.view&&!m&&loaded.m)st.view='';
   $('view').innerHTML=m?renderMot(m):renderHome();
+  $('home').hidden=!m;
   st.pop=null;
   if(loaded.m&&loaded.t)$('sum').innerHTML=`<b>${open}</b> משימות פתוחות · ${done} כבר בוצעו`;
   fillMotSelects();
@@ -385,6 +390,8 @@ function go(id,push=true){
 }
 function fromHash(){const h=location.hash;if(h.startsWith('#mot-'))go(decodeURIComponent(h.slice(5)),false);else if(!h.startsWith('#import='))go('',false)}
 addEventListener('popstate',fromHash);
+$('home').addEventListener('click',()=>go(''));
+$('ttl').addEventListener('click',()=>go(''));
 
 function fillMotSelects(){
   const opts=mots().map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
