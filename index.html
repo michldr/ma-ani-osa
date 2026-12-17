@@ -8,126 +8,151 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="מה אני עושה עם עצמי">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0a2540">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fffdf7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
-  --bg:light-dark(#eef2f6,#07121d);--card:light-dark(#fff,#102030);--ink:light-dark(#0d1b2a,#e8eef5);
-  --mut:light-dark(#5b6878,#98a8b9);--line:light-dark(#e1e7ee,#1f3247);--chip:light-dark(#eef2f6,#18293b);
-  --deep:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a}
-@supports not (color:light-dark(#000,#fff)){:root{--bg:#eef2f6;--card:#fff;--ink:#0d1b2a;--mut:#5b6878;--line:#e1e7ee;--chip:#eef2f6}}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+  --paper:#fffdf7;--rule:#dbe9f6;--margin:#f6b3b8;--ink:#3b3550;--mut:#8b849c;--pen:#5b6ee1;
+  --pink:#ff9fb8;--pinkL:#ffe1e9;--mint:#8fdcb4;--mintL:#ddf6e8;--sky:#8cc7f5;--skyL:#dcefff;
+  --sun:#ffd166;--sunL:#fff1c9;--lav:#b9a3f5;--lavL:#ece5ff;
+  --line:32px;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,'Segoe UI',system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/32px 'Playpen Sans Hebrew','Varela Round',system-ui,sans-serif;overflow-x:clip;
+  background:var(--paper) repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),var(--rule) calc(var(--line) - 1px) var(--line));
+  background-attachment:local;padding-bottom:160px;min-height:100vh}
+body:before{content:"";position:fixed;top:0;bottom:0;right:34px;width:2px;background:var(--margin);opacity:.8;pointer-events:none;z-index:0}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
-header{background:var(--deep);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 14px}
-.w{max-width:760px;margin:0 auto;padding:0 16px}
-h1{font:700 clamp(30px,7vw,42px)/1.05 Rubik,Heebo,sans-serif;margin:0 0 6px}
-#sum{margin:0 0 16px;color:#c7d6e6;font-size:16px}
-#sum b{color:var(--sky);font-weight:700}
-#nav{display:flex;gap:8px;padding:0 16px 4px;max-width:760px;margin:0 auto}
-#nav button{flex:none;border:0;border-radius:14px;background:#13365a;color:#fff;padding:8px 12px 9px;min-height:44px;text-align:start;display:grid;gap:5px;min-width:96px}
-#nav button span{font-weight:500;font-size:15px;white-space:nowrap}
-#nav button i{display:block;height:5px;border-radius:3px;background:#2a4d73;overflow:hidden}
-#nav button i b{display:block;height:100%;background:var(--c);border-radius:3px}
-#nav button.dim{opacity:.45}
-.filt{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.filt .w{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:10px;padding-bottom:10px;align-items:center}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px dashed var(--pen);outline-offset:3px}
+.w{max-width:720px;margin:0 auto;padding:0 50px 0 16px;position:relative;z-index:1}
+[hidden]{display:none!important}
+
+/* header */
+header{padding:calc(18px + env(safe-area-inset-top)) 0 6px}
+h1{font-size:clamp(30px,8vw,40px);line-height:1.15;font-weight:800;margin:0;display:inline;
+  background:linear-gradient(transparent 58%,var(--sunL) 58% 92%,transparent 92%)}
+.doodles{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top));display:flex;gap:6px}
+#sum{margin:6px 0 0;color:var(--mut);font-size:15px}
+#sum b{color:var(--pen)}
+
+/* filters */
+.filt{position:sticky;top:0;z-index:5;background:rgba(255,253,247,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1.5px dashed var(--rule)}
+.filt .w{display:flex;flex-wrap:wrap;gap:4px 14px;padding-top:6px;padding-bottom:6px}
 .fg{display:flex;align-items:center;gap:6px}
 .fg>span{color:var(--mut);font-size:14px;white-space:nowrap}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.chip{flex:none;border:1.5px solid var(--line);background:var(--chip);border-radius:999px;padding:0 13px;min-height:38px;font-size:15px;white-space:nowrap}
-.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
-:root[data-theme=dark] .chip[aria-pressed=true],.dk .chip[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--deep)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--deep)}}
-#status{margin:14px 0 0;color:var(--mut);font-size:15px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px 2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:0 12px;min-height:36px;font-size:14px;line-height:1;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
+.chip[aria-pressed=true]{background:var(--pinkL);transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+#status{color:var(--mut);font-size:15px;margin:8px 0 0}
 #status:empty{display:none}
-main{display:grid;gap:14px;margin-top:14px}
-.mot{background:var(--card);border-radius:18px;padding:16px 16px 10px;border-top:6px solid var(--c);scroll-margin-top:72px}
-.mh{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;width:100%}
-.mh h2{font:700 24px/1.15 Rubik,Heebo,sans-serif;margin:0;color:var(--ink)}
-.area{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 8px}
-.why{color:var(--mut);font-size:15px;margin:4px 0 0}
-.why b{color:var(--ink);font-weight:500}
+
+/* home grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-top:20px}
+.sticker{all:unset;cursor:pointer;position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:22px 14px 12px;box-shadow:3px 3px 0 var(--ink);display:grid;gap:6px;transition:transform .15s}
+.sticker:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.sticker .tape{position:absolute;top:-11px;right:50%;margin-right:-30px;width:60px;height:20px;background:var(--cl);opacity:.85;transform:rotate(-4deg);border-radius:2px}
+.sticker h2{font-size:20px;line-height:1.25;margin:0;font-weight:800}
+.sticker .why{font-size:13px;line-height:1.4;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sticker .cnt{font-size:13px;color:var(--mut);line-height:1.2}
+.sticker .cnt b{color:var(--ink)}
+.sticker.dim{opacity:.4}
+.sticker.full{background:var(--cl2)}
+.sticker .badge{position:absolute;left:8px;top:8px}
+.newcard{border-style:dashed;box-shadow:none;place-content:center;text-align:center;color:var(--mut);min-height:120px;background:transparent}
+
+/* progress */
+.bar{height:14px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--c) 0 6px,var(--c2) 6px 11px);transition:width .5s}
+
+/* detail */
+.back{all:unset;cursor:pointer;color:var(--pen);font-size:16px;margin-top:14px;display:inline-flex;align-items:center;gap:4px;min-height:44px}
+.page{margin-top:6px}
+.page h2{font-size:34px;line-height:1.2;font-weight:800;margin:0;display:inline;background:linear-gradient(transparent 55%,var(--c2) 55% 92%,transparent 92%)}
+.edit{all:unset;cursor:pointer;color:var(--mut);font-size:14px;margin-inline-start:8px}
+.reward{margin:10px 0 0;font-size:16px}
+.reward small{color:var(--mut);display:block;font-size:13px;line-height:1.3}
 .prog{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
-.bar{flex:1;height:12px;border-radius:7px;background:var(--chip);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--c);border-radius:7px;transition:width .5s ease}
-.cnt{font-size:14px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
-.won{background:var(--c);color:#fff;border-radius:14px;padding:14px 16px;margin:10px 0 6px}
-.won small{display:block;font-size:13px;opacity:.9}
-.won strong{font:700 21px/1.2 Rubik,Heebo,sans-serif}
-.mot.pop .won{animation:pop .7s ease}
-@keyframes pop{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.03)}100%{transform:none;opacity:1}}
-ul{list-style:none;margin:6px 0 0;padding:0}
-li{display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
-li:last-child{border-bottom:0}
-li input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:9px 0 0;border:2px solid #b9c4d0;border-radius:8px;position:relative;cursor:pointer;background:var(--card)}
-li input:checked{background:var(--c);border-color:var(--c)}
-li input:checked::after{content:"";position:absolute;right:8px;top:3px;width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.tt{all:unset;cursor:pointer;flex:1;padding:6px 0;min-height:32px}
-.ti{display:block;font-size:17px;overflow-wrap:anywhere}
-.note{display:block;font-size:14px;color:var(--mut)}
-.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
-.meta span{font-size:13px;background:var(--chip);border-radius:6px;padding:0 7px;color:var(--mut)}
-.meta .r{color:var(--ink)}
-li.done .ti{text-decoration:line-through;color:var(--mut)}
+.prog .bar{flex:1}
+.prog span{font-size:14px;color:var(--mut);white-space:nowrap}
+.won{margin:14px 0;border:2px dashed var(--c);border-radius:18px;padding:12px 16px;background:var(--c2);text-align:center;line-height:1.4}
+.won small{display:block;color:var(--mut);font-size:14px}
+.won strong{font-size:22px}
+.pop .won{animation:pop .7s ease}
+@keyframes pop{0%{transform:scale(.9) rotate(-2deg);opacity:0}60%{transform:scale(1.04) rotate(1deg)}100%{transform:none;opacity:1}}
+
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{display:flex;align-items:flex-start;gap:10px;min-height:var(--line)}
+li input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:5px 0 0;border:2px solid var(--ink);border-radius:5px;background:#fff;cursor:pointer;position:relative}
+li input:checked{background:var(--c2,var(--mintL))}
+li input:checked:after{content:"";position:absolute;right:5px;top:-6px;width:8px;height:16px;border:solid var(--pen);border-width:0 3px 3px 0;transform:rotate(40deg)}
+.tt{all:unset;cursor:pointer;flex:1}
+.ti{display:block;font-size:17px;line-height:var(--line);overflow-wrap:anywhere}
+.note{display:block;font-size:13px;color:var(--mut);line-height:1.4;margin-top:-4px}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 6px}
+.meta span{font-size:12px;line-height:20px;border:1.2px solid var(--ink);border-radius:10px;padding:0 7px;background:#fff}
+.meta .r{background:var(--sunL)}
+.meta .m{background:var(--c2,var(--lavL))}
+li.done .ti{text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:2px;color:var(--mut)}
 .hid{font-size:14px;color:var(--mut);margin:6px 0 0}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.lnk{border:0;background:none;color:var(--mut);font-size:15px;padding:0 4px;min-height:44px}
-.lnk:hover{color:var(--ink)}
-.empty{background:var(--card);border-radius:18px;padding:24px;text-align:center;color:var(--mut)}
-#newMot{margin:18px auto 0;display:block;border:2px dashed var(--line);background:none;border-radius:14px;padding:0 20px;min-height:48px;color:var(--mut);width:100%}
-#qf{position:fixed;inset-inline:0;bottom:0;z-index:10;background:var(--deep);color:#fff;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.lnk{border:0;background:none;color:var(--pen);font-size:15px;padding:0;min-height:44px}
+.sec-t{font-size:22px;font-weight:800;margin:28px 0 0;display:inline-block;background:linear-gradient(transparent 55%,var(--skyL) 55% 92%,transparent 92%)}
+.empty{margin-top:24px;text-align:center;color:var(--mut);line-height:1.6}
+.foot{display:flex;justify-content:center;gap:18px;margin-top:26px}
+#who{text-align:center;color:var(--mut);font-size:13px;margin:22px 0 0;line-height:1.4}
+
+/* quick add */
+#qf{position:fixed;inset-inline:0;bottom:0;z-index:10;background:#fff;border-top:2px dashed var(--ink);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+#qf .w{padding:0 16px}
 .qrow{display:flex;gap:8px;align-items:center}
-#qi{flex:1;height:48px;border-radius:14px;border:0;padding:0 14px;font-size:16px;background:#fff;color:#0d1b2a}
-#qs{height:48px;border-radius:14px;border:0;background:var(--pink);color:#fff;font-weight:700;padding:0 18px}
-#mic{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#13365a;color:#fff;display:grid;place-items:center}
-#mic[hidden]{display:none}
+#qi{flex:1;height:48px;border-radius:14px;border:1.5px solid var(--ink);padding:0 14px;font-size:16px;background:var(--paper)}
+#qs{height:48px;border-radius:14px;border:1.5px solid var(--ink);background:var(--pink);font-weight:800;padding:0 16px;box-shadow:2px 2px 0 var(--ink)}
+#mic{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--skyL);display:grid;place-items:center}
 #mic.on{background:var(--pink);animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,92,138,.3)}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,159,184,.35)}}
 .qx{display:none;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
 #qf.open .qx{display:flex}
-#qm{height:40px;border-radius:10px;border:0;padding:0 8px;background:#13365a;color:#fff;max-width:100%}
-.qx .chip{background:#13365a;border-color:#13365a;color:#fff;min-height:40px}
-.qx .chip[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--deep)}
-#toast{position:fixed;inset-inline:16px;bottom:92px;margin:0 auto;max-width:520px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:20;text-align:center}
-#toast.show{opacity:1;transform:none}
-dialog{border:0;border-radius:20px;padding:0;width:min(520px,calc(100% - 24px));background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(5,15,28,.55)}
-dialog form{padding:20px;display:grid;gap:12px}
-dialog h3{margin:0;font:700 22px Rubik,Heebo,sans-serif}
-dialog label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
-dialog input[type=text],dialog input[type=number],dialog textarea,dialog select{font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);width:100%}
-dialog textarea{min-height:64px;resize:vertical}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.btns button{min-height:46px;border-radius:12px;padding:0 18px;border:1.5px solid var(--line);background:var(--chip)}
-.btns .pri{background:var(--deep);color:#fff;border-color:var(--deep)}
-.btns .del{margin-inline-start:auto;color:#c43d5c;background:none;border-color:transparent}
+#qm{height:38px;border-radius:12px;border:1.5px solid var(--ink);padding:0 8px;background:#fff;max-width:100%}
+
+#toast{position:fixed;inset-inline:16px;bottom:96px;margin:0 auto;max-width:480px;background:#fff;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 14px;border-radius:14px;opacity:0;transform:translateY(10px) rotate(-1deg);transition:.25s;pointer-events:none;z-index:20;text-align:center;line-height:1.5}
+#toast.show{opacity:1;transform:rotate(-1deg)}
+
+dialog{border:1.5px solid var(--ink);border-radius:20px;padding:0;width:min(500px,calc(100% - 24px));background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+dialog::backdrop{background:rgba(59,53,80,.35)}
+dialog form{padding:20px;display:grid;gap:10px;line-height:1.5}
+dialog h3{margin:0;font-size:24px;font-weight:800}
+dialog label{display:grid;gap:2px;font-size:14px;color:var(--mut)}
+dialog input[type=text],dialog input[type=number],dialog textarea,dialog select{font-size:16px;border:1.5px solid var(--ink);border-radius:12px;padding:8px 10px;background:#fff;color:var(--ink);width:100%}
+dialog textarea{min-height:60px;resize:vertical}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btns button{min-height:44px;border-radius:12px;padding:0 16px;border:1.5px solid var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink)}
+.btns .pri{background:var(--mint);font-weight:800}
+.btns .del{margin-inline-start:auto;color:#c43d5c;box-shadow:none;border-color:transparent;background:none}
 .sw{display:flex;gap:8px;flex-wrap:wrap}
 .sw label{display:block}
-.sw input{appearance:none;-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--s);margin:0;cursor:pointer;border:3px solid transparent}
-.sw input:checked{border-color:var(--ink)}
-#auth{min-height:100vh;background:var(--deep);color:#fff;display:grid;place-items:center;padding:24px}
-#auth[hidden],#app[hidden]{display:none}
-#auth form{width:min(400px,100%);display:grid;gap:12px}
-#auth h1{margin-bottom:4px}
-#auth p{color:#c7d6e6;margin:0 0 8px}
-#auth input{height:50px;border-radius:12px;border:0;padding:0 14px;font-size:16px;background:#fff;color:#0d1b2a}
-#auth button{height:50px;border-radius:12px;border:0;font-weight:700}
-#auth .pri{background:var(--pink);color:#fff}
-#auth .sec{background:#13365a;color:#fff}
-#auth .lnk{color:#c7d6e6;height:auto;min-height:44px}
-#aerr{color:#ffb3c6;min-height:1.5em;margin:0}
-.foot{display:flex;justify-content:center;gap:16px;margin-top:10px}
-#impT{min-height:160px;font-size:14px;direction:ltr}
+.sw input{appearance:none;-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--s);margin:0;cursor:pointer;border:1.5px solid var(--ink)}
+.sw input:checked{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+#impT{min-height:140px;font-size:13px;direction:ltr}
+
+/* auth */
+#auth{min-height:100vh;display:grid;place-items:center;padding:24px 50px 24px 20px;position:relative;z-index:1}
+#auth form{width:min(380px,100%);display:grid;gap:12px;line-height:1.5}
+#auth h1{margin-bottom:6px}
+#auth p{color:var(--mut);margin:0 0 6px}
+#auth input{height:50px;border-radius:14px;border:1.5px solid var(--ink);padding:0 14px;font-size:16px;background:#fff}
+#auth button{height:50px;border-radius:14px;border:1.5px solid var(--ink);font-weight:800;box-shadow:2px 2px 0 var(--ink)}
+#auth .pri{background:var(--pink)}
+#auth .sec{background:#fff}
+#auth .lnk{border:0;box-shadow:none;background:none;font-weight:400;height:auto}
+#aerr{color:#c43d5c;min-height:1.5em}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -140,17 +165,17 @@ dialog textarea{min-height:64px;resize:vertical}
     <input id="apass" type="password" autocomplete="current-password" placeholder="סיסמה (לפחות 6 תווים)" aria-label="סיסמה" required dir="ltr">
     <button class="pri" type="submit">כניסה</button>
     <button class="sec" type="button" id="asign">יצירת חשבון</button>
-    <button class="lnk" type="button" id="areset" style="background:none">שכחתי סיסמה</button>
+    <button class="lnk" type="button" id="areset">שכחתי סיסמה</button>
     <p id="aerr" role="alert"></p>
   </form>
 </section>
+
 <div id="app" hidden>
 <header>
   <div class="w">
     <h1>מה אני עושה עם עצמי</h1>
     <p id="sum">טוען…</p>
   </div>
-  <nav id="nav" class="scroll" aria-label="מעבר בין מוטיבציות"></nav>
 </header>
 
 <div class="filt">
@@ -176,9 +201,8 @@ dialog textarea{min-height:64px;resize:vertical}
 
 <div class="w">
   <p id="status"></p>
-  <main id="list"></main>
-  <button id="newMot" type="button">+ מוטיבציה חדשה</button>
-  <p id="who" style="text-align:center;color:var(--mut);font-size:14px;margin:18px 0 0"></p>
+  <main id="view"></main>
+  <p id="who"></p>
   <div class="foot"><button class="lnk" id="impBtn" type="button">ייבוא נתונים</button><button class="lnk" id="out" type="button">יציאה</button></div>
 </div>
 
@@ -203,13 +227,13 @@ dialog textarea{min-height:64px;resize:vertical}
       <button type="button" id="mic" hidden aria-label="הכתבה קולית">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
       </button>
-      <input id="qi" type="text" placeholder="משימה חדשה (אפשר להכתיב במקלדת)" aria-label="משימה חדשה" enterkeyhint="done">
+      <input id="qi" type="text" placeholder="משימה חדשה…" aria-label="משימה חדשה" enterkeyhint="done">
       <button id="qs" type="submit">הוסף</button>
     </div>
   </div>
 </form>
-
 </div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <dialog id="td">
@@ -225,7 +249,7 @@ dialog textarea{min-height:64px;resize:vertical}
       <button type="button" class="chip" data-r="other" aria-pressed="false">אחר</button>
     </div>
     <div class="btns">
-      <button type="submit" class="pri" value="save">שמירה</button>
+      <button type="submit" class="pri">שמירה</button>
       <button type="button" data-close>ביטול</button>
       <button type="button" class="del" id="t_del">מחיקה</button>
     </div>
@@ -241,7 +265,7 @@ dialog textarea{min-height:64px;resize:vertical}
     <datalist id="areas"><option value="עבודה"><option value="לימודים"><option value="בית"><option value="אישי"></datalist>
     <div class="sw" id="m_col"></div>
     <div class="btns">
-      <button type="submit" class="pri" value="save">שמירה</button>
+      <button type="submit" class="pri">שמירה</button>
       <button type="button" data-close>ביטול</button>
       <button type="button" class="del" id="m_del">מחיקה</button>
     </div>
@@ -250,7 +274,7 @@ dialog textarea{min-height:64px;resize:vertical}
 
 <dialog id="imp">
   <form method="dialog" id="impF">
-    <h3>ייבוא מהאפליקציה הקודמת</h3>
+    <h3>ייבוא נתונים</h3>
     <p style="margin:0;color:var(--mut);font-size:15px">הדרך הקלה: לחצי על קישור ההעברה שקיבלת מ־Claude, והנתונים ימולאו כאן לבד. אפשר גם להדביק כאן נתונים ידנית.</p>
     <textarea id="impT" aria-label="נתונים להדבקה"></textarea>
     <div class="btns">
@@ -271,10 +295,14 @@ let fs;try{fs=initializeFirestore(fbApp,{localCache:persistentLocalCache({tabMan
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RES={money:'כסף',travel:'נסיעה',other:'אחר'};
-const COLORS=['#ff5c8a','#2f7bf6','#16a37f','#e8912d','#8b5cf6','#0ea5b7','#d9533a','#5b7083','#c0479f'];
-const colorOk=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:COLORS[0];
-let db=null;let loaded={m:false,t:false},M=new Map(),T=new Map();
-const st={time:0,no:new Set(),open:new Set(),pop:null};
+/* pastel pairs: strong, light */
+const PAL=[['#ff9fb8','#ffe1e9'],['#8cc7f5','#dcefff'],['#8fdcb4','#ddf6e8'],['#ffd166','#fff1c9'],['#b9a3f5','#ece5ff'],['#7fd8d0','#d9f5f2'],['#ffab8a','#ffe5d9'],['#c3b7a6','#f1ece4'],['#f5a3e0','#fde3f6']];
+const OLD={'#ff5c8a':0,'#2f7bf6':1,'#16a37f':2,'#e8912d':3,'#8b5cf6':4,'#0ea5b7':5,'#d9533a':6,'#5b7083':7,'#c0479f':8};
+const pal=c=>{if(c in OLD)return PAL[OLD[c]];const i=PAL.findIndex(p=>p[0]===c);return PAL[i<0?0:i]};
+const DOOD=['<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.6 20 12 16.6 6.4 20 8 13.4 3 9l6.4-.7z" fill="#ffd166" stroke="#3b3550" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+ '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#ff9fb8" stroke="#3b3550" stroke-width="1.4" stroke-linejoin="round"/></svg>'];
+let db=null,M=new Map(),T=new Map();let loaded={m:false,t:false};
+const st={time:0,no:new Set(),open:new Set(),pop:null,view:''};
 const q={mot:'',manual:false,min:0,res:new Set()};
 
 try{const f=JSON.parse(localStorage.getItem('mt-filters')||'{}');st.time=+f.time||0;(f.no||[]).forEach(x=>RES[x]&&st.no.add(x))}catch(e){}
@@ -290,60 +318,84 @@ function fits(t){if(st.time&&!(+t.min&&+t.min<=st.time))return false;for(const r
 let toastT;
 function toast(msg){const e=$('toast');e.textContent=msg;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2600)}
 
-function row(t){
-  const meta=[t.min?`<span>${esc(fmtMin(t.min))}</span>`:'',...(t.res||[]).filter(r=>RES[r]).map(r=>`<span class="r">${RES[r]}</span>`)].join('');
+function row(t,showMot){
+  const m=showMot&&M.get(t.mot);
+  const meta=[m?`<span class="m" style="--c2:${pal(m.color)[1]}">${esc(m.name)}</span>`:'',t.min?`<span>${esc(fmtMin(t.min))}</span>`:'',...(t.res||[]).filter(r=>RES[r]).map(r=>`<span class="r">${RES[r]}</span>`)].join('');
   return `<li class="${t.done?'done':''}"><input type="checkbox" data-t="${esc(t.id)}" ${t.done?'checked':''} aria-label="בוצע: ${esc(t.title)}"><button class="tt" data-edit="${esc(t.id)}"><span class="ti">${esc(t.title)}</span>${t.note?`<span class="note">${esc(t.note)}</span>`:''}${meta?`<span class="meta">${meta}</span>`:''}</button></li>`;
+}
+const barHtml=pct=>`<div class="bar"><i style="width:${pct}%"></i></div>`;
+
+function stats(m){const ts=tasksOf(m.id),d=ts.filter(t=>t.done),o=ts.filter(t=>!t.done);return{ts,d,o,vis:o.filter(fits),pct:ts.length?Math.round(d.length/ts.length*100):0,full:ts.length>0&&!o.length}}
+
+function renderHome(){
+  const ms=mots();const cards=[];const match=[];
+  ms.forEach((m,i)=>{
+    const s=stats(m),[c,c2]=pal(m.color);match.push(...s.vis);
+    cards.push(`<button class="sticker${s.full?' full':''}${filtering()&&!s.vis.length?' dim':''}" data-go="${esc(m.id)}" style="--cl:${c};--cl2:${c2};--c:${c};--c2:${c2}">
+      <span class="tape"></span>${s.full?`<span class="badge">${DOOD[0]}</span>`:''}
+      <h2>${esc(m.name)}</h2>${m.reward?`<span class="why">${esc(m.reward)}</span>`:''}
+      ${barHtml(s.pct)}
+      <span class="cnt">${filtering()?`<b>${s.vis.length}</b> מתאימות עכשיו`:`<b>${s.d.length}</b> מתוך ${s.ts.length}`}</span>
+    </button>`);
+  });
+  cards.push(`<button class="sticker newcard" id="newMot">+ מוטיבציה חדשה</button>`);
+  let html=`<div class="grid">${cards.join('')}</div>`;
+  if(!ms.length&&loaded.m)html=`<div class="empty">עדיין אין כאן כלום.<br><button class="lnk" data-imp>ייבוא המשימות מהאפליקציה הקודמת</button></div>`+html;
+  if(filtering()){
+    html+=`<h3 class="sec-t">מה אפשר לעשות עכשיו</h3>`+(match.length?`<ul>${match.map(t=>row(t,true)).join('')}</ul>`:`<p class="hid">אין משימות שמתאימות לסינון הזה. נסי לשחרר אחד מהסינונים.</p>`);
+  }
+  return html;
+}
+
+function renderMot(m){
+  const s=stats(m),[c,c2]=pal(m.color),isOpen=st.open.has(m.id);
+  return `<div class="page${st.pop===m.id?' pop':''}" style="--c:${c};--c2:${c2}">
+    <button class="back" data-home>→ כל המוטיבציות</button><br>
+    <h2>${esc(m.name)}</h2><button class="edit" data-editm="${esc(m.id)}">עריכה</button>
+    ${m.reward&&!s.full?`<p class="reward"><small>בשביל</small>${esc(m.reward)}</p>`:''}
+    <div class="prog">${barHtml(s.pct)}<span>${s.d.length} מתוך ${s.ts.length}</span></div>
+    ${s.full?`<div class="won">${DOOD[0]}<small>הושג!</small><strong>${esc(m.reward||m.name)}</strong></div>`:''}
+    ${s.vis.length?`<ul>${s.vis.map(t=>row(t)).join('')}</ul>`:(s.o.length?'':'')}
+    ${filtering()&&s.o.length>s.vis.length?`<p class="hid">ועוד ${s.o.length-s.vis.length} שלא מתאימות עכשיו</p>`:''}
+    ${isOpen&&s.d.length?`<ul>${s.d.map(t=>row(t)).join('')}</ul>`:''}
+    <div class="row">
+      <button class="lnk" data-addto="${esc(m.id)}">+ משימה כאן</button>
+      ${s.d.length?`<button class="lnk" data-open="${esc(m.id)}" aria-expanded="${isOpen}">${isOpen?'הסתרת מה שבוצע':'בוצעו ('+s.d.length+')'}</button>`:''}
+    </div>
+  </div>`;
 }
 
 function render(){
-  const ms=mots();let open=0,done=0,match=0;const nav=[],cards=[];
-  for(const m of ms){
-    const ts=tasksOf(m.id),d=ts.filter(t=>t.done),o=ts.filter(t=>!t.done),vis=o.filter(fits);
-    open+=o.length;done+=d.length;match+=vis.length;
-    const pct=ts.length?Math.round(d.length/ts.length*100):0,full=ts.length>0&&!o.length,c=colorOk(m.color);
-    const shown=!filtering()||vis.length>0;
-    nav.push(`<button data-go="${esc(m.id)}" style="--c:${c}" class="${shown?'':'dim'}"><span>${esc(m.name)}</span><i><b style="width:${pct}%"></b></i></button>`);
-    if(!shown)continue;
-    const isOpen=st.open.has(m.id);
-    cards.push(`<section class="mot${full?' full':''}${st.pop===m.id?' pop':''}" id="m-${esc(m.id)}" style="--c:${c}">
-      <button class="mh" data-editm="${esc(m.id)}"><h2>${esc(m.name)}</h2>${m.area?`<span class="area">${esc(m.area)}</span>`:''}</button>
-      ${m.reward&&!full?`<p class="why">בשביל: <b>${esc(m.reward)}</b></p>`:''}
-      <div class="prog"><div class="bar"><i style="width:${pct}%"></i></div><span class="cnt">${d.length} מתוך ${ts.length}</span></div>
-      ${full?`<div class="won"><small>הושג</small><strong>${esc(m.reward||m.name)}</strong></div>`:''}
-      ${vis.length?`<ul>${vis.map(row).join('')}</ul>`:''}
-      ${filtering()&&o.length>vis.length?`<p class="hid">ועוד ${o.length-vis.length} שלא מתאימות עכשיו</p>`:''}
-      ${isOpen&&d.length?`<ul>${d.map(row).join('')}</ul>`:''}
-      <div class="row">
-        <button class="lnk" data-addto="${esc(m.id)}">+ משימה כאן</button>
-        ${d.length?`<button class="lnk" data-open="${esc(m.id)}" aria-expanded="${isOpen}">${isOpen?'הסתרת מה שבוצע':'בוצעו ('+d.length+')'}</button>`:''}
-      </div>
-    </section>`);
-  }
+  let open=0,done=0;for(const t of T.values())t.done?done++:open++;
+  const m=st.view&&M.get(st.view);
+  if(st.view&&!m&&loaded.m)st.view='';
+  $('view').innerHTML=m?renderMot(m):renderHome();
   st.pop=null;
-  $('nav').innerHTML=nav.join('');
-  if(!ms.length&&loaded.m)cards.push(`<div class="empty">עדיין אין כאן כלום.<br><button class="lnk" data-imp style="color:var(--ink);font-weight:700">ייבוא המשימות מהאפליקציה הקודמת</button><br>או להתחיל מאפס עם הכפתור למטה.</div>`);
-  else if(!cards.length&&filtering())cards.push(`<div class="empty">אין משימות שמתאימות לסינון הזה. נסי לשחרר אחד מהסינונים.</div>`);
-  $('list').innerHTML=cards.join('');
-  if(loaded.m&&loaded.t){
-    $('sum').innerHTML=filtering()
-      ?`<b>${match}</b> משימות מתאימות עכשיו, מתוך ${open} פתוחות`
-      :`<b>${open}</b> משימות פתוחות · ${done} כבר בוצעו`;
-  }
+  if(loaded.m&&loaded.t)$('sum').innerHTML=`<b>${open}</b> משימות פתוחות · ${done} כבר בוצעו`;
   fillMotSelects();
 }
+
+/* ---------- navigation (hash) ---------- */
+function go(id,push=true){
+  st.view=id||'';
+  if(push){const h=id?'#mot-'+id:'';if(location.hash!==h)history.pushState(null,'',location.pathname+h)}
+  render();scrollTo({top:0});
+  if(!q.manual){q.mot=st.view;fillMotSelects()}
+}
+function fromHash(){const h=location.hash;if(h.startsWith('#mot-'))go(decodeURIComponent(h.slice(5)),false);else if(!h.startsWith('#import='))go('',false)}
+addEventListener('popstate',fromHash);
 
 function fillMotSelects(){
   const opts=mots().map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
   for(const id of['qm','t_mot']){const s=$(id),v=s.value;if(s.dataset.o!==opts){s.innerHTML=opts;s.dataset.o=opts}if(v&&M.has(v))s.value=v}
   if(q.mot&&M.has(q.mot))$('qm').value=q.mot;
 }
-
 function setPressed(box,attr,test){box.querySelectorAll('['+attr+']').forEach(b=>b.setAttribute('aria-pressed',test(b.getAttribute(attr))))}
 function paintFilters(){setPressed($('ftime'),'data-time',v=>+v===st.time);setPressed($('fres'),'data-no',v=>st.no.has(v))}
 
 /* ---------- writes ---------- */
 async function write(fn,undo){
-  if(!db){toast('אין חיבור למאגר הנתונים, השינוי לא נשמר');undo&&undo();render();return false}
+  if(!db){toast('אין חיבור, השינוי לא נשמר');undo&&undo();render();return false}
   try{await fn();return true}catch(e){toast('השמירה נכשלה. נסי שוב בעוד רגע');undo&&undo();render();return false}
 }
 function toggle(id,on){
@@ -356,27 +408,24 @@ function toggle(id,on){
   write(()=>db.doc('tasks/'+id).update(patch),()=>T.set(id,t));
 }
 
-/* ---------- list events ---------- */
-$('list').addEventListener('change',e=>{const id=e.target.dataset?.t;if(id)toggle(id,e.target.checked)});
-$('list').addEventListener('click',e=>{
+/* ---------- view events ---------- */
+$('view').addEventListener('change',e=>{const id=e.target.dataset?.t;if(id)toggle(id,e.target.checked)});
+$('view').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-imp')){openImp();return}
-  if(b.dataset.edit)openTask(b.dataset.edit);
-  else if(b.dataset.editm)openMot(b.dataset.editm);
-  else if(b.dataset.open){const id=b.dataset.open;st.open.has(id)?st.open.delete(id):st.open.add(id);render()}
-  else if(b.dataset.addto){q.mot=b.dataset.addto;q.manual=true;$('qm').value=q.mot;$('qf').classList.add('open');$('qi').focus()}
-});
-$('nav').addEventListener('click',e=>{
-  const b=e.target.closest('[data-go]');if(!b)return;
-  let el=$('m-'+b.dataset.go);
-  if(!el){st.time=0;st.no.clear();paintFilters();saveFilters();render();el=$('m-'+b.dataset.go)}
-  el?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  if(b.id==='newMot')return openMot(null);
+  if(b.hasAttribute('data-imp'))return openImp();
+  if(b.hasAttribute('data-home'))return history.length>1&&location.hash.startsWith('#mot-')?history.back():go('');
+  if(b.dataset.go)return go(b.dataset.go);
+  if(b.dataset.edit)return openTask(b.dataset.edit);
+  if(b.dataset.editm)return openMot(b.dataset.editm);
+  if(b.dataset.open){const id=b.dataset.open;st.open.has(id)?st.open.delete(id):st.open.add(id);return render()}
+  if(b.dataset.addto){q.mot=b.dataset.addto;q.manual=true;$('qm').value=q.mot;$('qf').classList.add('open');$('qi').focus()}
 });
 $('ftime').addEventListener('click',e=>{const b=e.target.closest('[data-time]');if(!b)return;st.time=+b.dataset.time;paintFilters();saveFilters();render()});
 $('fres').addEventListener('click',e=>{const b=e.target.closest('[data-no]');if(!b)return;const v=b.dataset.no;st.no.has(v)?st.no.delete(v):st.no.add(v);paintFilters();saveFilters();render()});
 
 /* ---------- quick add ---------- */
-const NUMW={'אחת':1,'שתיים':2,'שלוש':3,'חמש':5,'עשר':10,'עשרים':20,'שלושים':30,'ארבעים':40,'חמישים':50,'רבע':15};
+const NUMW={'חמש':5,'עשר':10,'עשרים':20,'שלושים':30,'ארבעים':40,'חמישים':50};
 function parse(text){
   let t=' '+text+' ',min=0;const res=new Set();
   const take=(re,v)=>{const m=t.match(re);if(m&&!min){min=v(m);t=t.replace(m[0],' ')}};
@@ -390,14 +439,13 @@ function parse(text){
   take(/\sשעה\s/,()=>60);
   const rx=[[/\s(?:צריך|דורש|עולה|עם)\s+כסף\s/,'money'],[/\s(?:צריך|דורש|עם)\s+נסיעה\s/,'travel']];
   for(const[re,k]of rx){if(re.test(t)){res.add(k);t=t.replace(re,' ')}}
-  let mot='';const low=t;
-  for(const m of mots()){if(m.name&&low.includes(m.name)){mot=m.id;break}}
+  let mot='';for(const m of mots()){if(m.name&&t.includes(m.name)){mot=m.id;break}}
   return{text:t.replace(/\s+/g,' ').trim(),min,res,mot};
 }
 function paintQuick(){setPressed($('qmin'),'data-min',v=>+v===q.min);setPressed($('qres'),'data-r',v=>q.res.has(v))}
 $('qi').addEventListener('input',()=>{
   const v=$('qi').value;$('qf').classList.toggle('open',!!v.trim()||q.manual);
-  const p=parse(v);if(!q.manual&&p.mot){q.mot=p.mot;$('qm').value=p.mot}
+  const p=parse(v);if(!q.manual&&!st.view&&p.mot){q.mot=p.mot;$('qm').value=p.mot}
   if(p.min&&!q.userMin){q.min=p.min;paintQuick()}
 });
 $('qm').addEventListener('change',()=>{q.mot=$('qm').value;q.manual=true});
@@ -406,15 +454,15 @@ $('qres').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!
 $('qf').addEventListener('submit',e=>{
   e.preventDefault();
   const p=parse($('qi').value);if(!p.text){$('qi').focus();return}
-  const mot=(q.mot&&M.has(q.mot))?q.mot:(p.mot||mots()[0]?.id);
+  const sel=$('qm').value;
+  const mot=(q.mot&&M.has(q.mot))?q.mot:(st.view&&M.has(st.view))?st.view:(p.mot||(M.has(sel)?sel:mots()[0]?.id));
   if(!mot){toast('קודם צריך ליצור מוטיבציה');return}
   const id=newId();
   const doc={id,mot,title:p.text,note:'',min:q.min||p.min||0,res:[...new Set([...q.res,...p.res])],done:false,doneAt:null,created:Date.now()};
   T.set(id,doc);render();
   write(()=>db.doc('tasks/'+id).set(doc),()=>T.delete(id)).then(ok=>{if(ok)toast('נוסף ל'+(M.get(mot)?.name||''))});
-  $('qi').value='';Object.assign(q,{mot:'',manual:false,min:0,userMin:false});q.res.clear();paintQuick();
+  $('qi').value='';Object.assign(q,{mot:st.view,manual:false,min:0,userMin:false});q.res.clear();paintQuick();
   $('qf').classList.remove('open');
-  document.getElementById('m-'+mot)?.scrollIntoView({block:'nearest'});
 });
 
 /* ---------- dictation ---------- */
@@ -422,6 +470,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null,listening=false,base='';
 const micState=on=>{listening=on;$('mic').classList.toggle('on',on);$('mic').setAttribute('aria-label',on?'עצירת הקלטה':'הכתבה קולית')};
 if(SR)$('mic').hidden=false;
+function setQ(v){$('qi').value=v;$('qi').dispatchEvent(new Event('input'))}
 $('mic').addEventListener('click',()=>{
   if(listening){try{rec.stop()}catch(e){}return}
   base=$('qi').value.trim();
@@ -433,7 +482,6 @@ $('mic').addEventListener('click',()=>{
     rec.start();micState(true);
   }catch(e){micState(false);$('mic').hidden=true;toast('ההכתבה לא זמינה כאן. אפשר להשתמש במיקרופון של המקלדת')}
 });
-function setQ(v){$('qi').value=v;$('qi').dispatchEvent(new Event('input'))}
 
 /* ---------- task dialog ---------- */
 let editT=null,delArm=false;
@@ -460,29 +508,28 @@ $('t_del').addEventListener('click',()=>{
 
 /* ---------- motivation dialog ---------- */
 let editM=null,mdelArm=false;
-$('m_col').innerHTML=COLORS.map((c,i)=>`<label><input type="radio" name="mc" value="${c}" style="--s:${c}" aria-label="צבע ${i+1}"></label>`).join('');
+$('m_col').innerHTML=PAL.map((p,i)=>`<label><input type="radio" name="mc" value="${p[0]}" style="--s:${p[0]}" aria-label="צבע ${i+1}"></label>`).join('');
 function openMot(id){
   const m=id?M.get(id):null;editM=id||null;mdelArm=false;$('m_del').textContent='מחיקה';
   $('m_h').textContent=m?'עריכת מוטיבציה':'מוטיבציה חדשה';
   $('m_name').value=m?.name||'';$('m_reward').value=m?.reward||'';$('m_area').value=m?.area||'';
-  const c=m?colorOk(m.color):COLORS[M.size%COLORS.length];
+  const c=m?pal(m.color)[0]:PAL[M.size%PAL.length][0];
   $('m_col').querySelectorAll('input').forEach(r=>r.checked=r.value===c);
   $('m_del').hidden=!m;$('md').showModal();
 }
-$('newMot').addEventListener('click',()=>openMot(null));
 $('mf').addEventListener('submit',e=>{
   e.preventDefault();const name=$('m_name').value.trim();if(!name)return;
-  const data={name,reward:$('m_reward').value.trim(),area:$('m_area').value.trim(),color:$('m_col').querySelector('input:checked')?.value||COLORS[0]};
+  const data={name,reward:$('m_reward').value.trim(),area:$('m_area').value.trim(),color:$('m_col').querySelector('input:checked')?.value||PAL[0][0]};
   $('md').close();
   if(editM){const m=M.get(editM);M.set(editM,{...m,...data});render();write(()=>db.doc('motivations/'+editM).update(data),()=>M.set(m.id,m))}
   else{const id=newId(),doc={id,...data,order:Math.max(0,...mots().map(m=>m.order||0))+1};M.set(id,doc);render();
-    write(()=>db.doc('motivations/'+id).set(doc),()=>M.delete(id)).then(ok=>{if(ok)$('m-'+id)?.scrollIntoView({behavior:'smooth'})})}
+    write(()=>db.doc('motivations/'+id).set(doc),()=>M.delete(id)).then(ok=>{if(ok)go(id)})}
 });
 $('m_del').addEventListener('click',()=>{
   const m=M.get(editM);if(!m)return;
   if(tasksOf(m.id).length){toast('יש בה עדיין משימות. אפשר להעביר או למחוק אותן קודם');return}
   if(!mdelArm){mdelArm=true;$('m_del').textContent='בטוח? ללחוץ שוב';return}
-  $('md').close();M.delete(m.id);render();write(()=>db.doc('motivations/'+m.id).delete(),()=>M.set(m.id,m));
+  $('md').close();M.delete(m.id);go('');write(()=>db.doc('motivations/'+m.id).delete(),()=>M.set(m.id,m));
 });
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 
@@ -501,7 +548,6 @@ $('impF').addEventListener('submit',async e=>{
     $('imp').close();toast('יובאו '+ms.length+' מוטיבציות ו־'+ts.length+' משימות');
   }catch(x){toast('הייבוא נכשל. בדקי את החיבור ונסי שוב')}
 });
-
 async function hashImport(){
   const h=location.hash;if(!h.startsWith('#import='))return;
   history.replaceState(null,'',location.pathname);
@@ -535,14 +581,14 @@ onAuthStateChanged(auth,u=>{
   $('auth').hidden=!!u;$('app').hidden=!u;
   if(!u){$('apass').value='';return}
   $('who').textContent='מחוברת בתור '+(u.email||'');
-  $('sum').textContent='טוען…';render();
+  $('sum').textContent='טוען…';fromHash();
   clearTimeout(slow);slow=setTimeout(()=>{if(!(loaded.m&&loaded.t))$('status').textContent='הטעינה מתעכבת. בודקת את החיבור…'},10000);
   const fail=()=>{$('status').textContent='לא הצלחתי לקרוא את הנתונים. נסי לרענן.'};
   const watch=(c,set)=>onSnapshot(collection(fs,'users',uid,c),s=>{if(s.metadata.fromCache&&!s.docs.length&&!loaded[c[0]])return;set(snapMap(s));loaded[c[0]]=true;done()},fail);
   unsub=[watch('motivations',m=>M=m),watch('tasks',t=>T=t)];
   hashImport();
 });
-addEventListener('hashchange',()=>{if(uid)hashImport()});
+addEventListener('hashchange',()=>{if(uid&&location.hash.startsWith('#import='))hashImport()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
