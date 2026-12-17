@@ -194,13 +194,6 @@ dialog textarea{min-height:60px;resize:vertical}
         <button class="chip" data-time="60" aria-pressed="false">שעה</button>
       </div>
     </div>
-    <div class="fg"><span>בלי</span>
-      <div class="chips" id="fres">
-        <button class="chip" data-no="money" aria-pressed="false">כסף</button>
-        <button class="chip" data-no="travel" aria-pressed="false">נסיעה</button>
-        <button class="chip" data-no="other" aria-pressed="false">אחר</button>
-      </div>
-    </div>
     <button id="home" type="button" aria-label="לדף הבית" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>בית</span></button>
   </div>
 </div>
@@ -311,7 +304,7 @@ let db=null,M=new Map(),T=new Map();let loaded={m:false,t:false};
 const st={time:0,no:new Set(),open:new Set(),pop:null,view:''};
 const q={mot:'',manual:false,min:0,res:new Set()};
 
-try{const f=JSON.parse(localStorage.getItem('mt-filters')||'{}');st.time=+f.time||0;(f.no||[]).forEach(x=>RES[x]&&st.no.add(x))}catch(e){}
+try{const f=JSON.parse(localStorage.getItem('mt-filters')||'{}');st.time=+f.time||0;}catch(e){}
 const saveFilters=()=>{try{localStorage.setItem('mt-filters',JSON.stringify({time:st.time,no:[...st.no]}))}catch(e){}};
 
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -400,7 +393,7 @@ function fillMotSelects(){
   if(q.mot&&M.has(q.mot))$('qm').value=q.mot;
 }
 function setPressed(box,attr,test){box.querySelectorAll('['+attr+']').forEach(b=>b.setAttribute('aria-pressed',test(b.getAttribute(attr))))}
-function paintFilters(){setPressed($('ftime'),'data-time',v=>+v===st.time);setPressed($('fres'),'data-no',v=>st.no.has(v))}
+function paintFilters(){setPressed($('ftime'),'data-time',v=>+v===st.time)}
 
 /* ---------- writes ---------- */
 async function write(fn,undo){
@@ -431,7 +424,6 @@ $('view').addEventListener('click',e=>{
   if(b.dataset.addto){q.mot=b.dataset.addto;q.manual=true;$('qm').value=q.mot;$('qf').classList.add('open');$('qi').focus()}
 });
 $('ftime').addEventListener('click',e=>{const b=e.target.closest('[data-time]');if(!b)return;st.time=+b.dataset.time;paintFilters();saveFilters();render()});
-$('fres').addEventListener('click',e=>{const b=e.target.closest('[data-no]');if(!b)return;const v=b.dataset.no;st.no.has(v)?st.no.delete(v):st.no.add(v);paintFilters();saveFilters();render()});
 
 /* ---------- quick add ---------- */
 const NUMW={'חמש':5,'עשר':10,'עשרים':20,'שלושים':30,'ארבעים':40,'חמישים':50};
