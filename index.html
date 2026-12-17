@@ -107,6 +107,8 @@ li.done .ti{text-decoration:line-through;text-decoration-color:var(--pink);text-
 .hid{font-size:14px;color:var(--mut);margin:6px 0 0}
 .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
 .lnk{border:0;background:none;color:var(--pen);font-size:15px;padding:0;min-height:44px}
+.done-t{background:linear-gradient(transparent 55%,var(--mintL) 55% 92%,transparent 92%)!important}
+.meta .dd{background:var(--mintL)}
 .sec-t{font-size:22px;font-weight:800;margin:28px 0 0;display:inline-block;background:linear-gradient(transparent 55%,var(--skyL) 55% 92%,transparent 92%)}
 .empty{margin-top:24px;text-align:center;color:var(--mut);line-height:1.6}
 .foot{display:flex;justify-content:center;gap:18px;margin-top:26px}
@@ -324,7 +326,8 @@ function toast(msg){const e=$('toast');e.textContent=msg;e.classList.add('show')
 
 function row(t,showMot){
   const m=showMot&&M.get(t.mot);
-  const meta=[m?`<span class="m" style="--c2:${pal(m.color)[1]}">${esc(m.name)}</span>`:'',t.min?`<span>${esc(fmtMin(t.min))}</span>`:'',...(t.res||[]).filter(r=>RES[r]).map(r=>`<span class="r">${RES[r]}</span>`)].join('');
+  const dd=t.done&&t.doneAt?new Date(t.doneAt):null;
+  const meta=[dd?`<span class="dd">בוצע ${dd.getDate()}.${dd.getMonth()+1}</span>`:'',m?`<span class="m" style="--c2:${pal(m.color)[1]}">${esc(m.name)}</span>`:'',t.min?`<span>${esc(fmtMin(t.min))}</span>`:'',...(t.res||[]).filter(r=>RES[r]).map(r=>`<span class="r">${RES[r]}</span>`)].join('');
   return `<li class="${t.done?'done':''}"><input type="checkbox" data-t="${esc(t.id)}" ${t.done?'checked':''} aria-label="בוצע: ${esc(t.title)}"><button class="tt" data-edit="${esc(t.id)}"><span class="ti">${esc(t.title)}</span>${t.note?`<span class="note">${esc(t.note)}</span>`:''}${meta?`<span class="meta">${meta}</span>`:''}</button></li>`;
 }
 const barHtml=pct=>`<div class="bar"><i style="width:${pct}%"></i></div>`;
@@ -361,11 +364,10 @@ function renderMot(m){
     ${s.full?`<div class="won">${DOOD[0]}<small>הושג!</small><strong>${esc(m.reward||m.name)}</strong></div>`:''}
     ${s.vis.length?`<ul>${s.vis.map(t=>row(t)).join('')}</ul>`:(s.o.length?'':'')}
     ${filtering()&&s.o.length>s.vis.length?`<p class="hid">ועוד ${s.o.length-s.vis.length} שלא מתאימות עכשיו</p>`:''}
-    ${isOpen&&s.d.length?`<ul>${s.d.map(t=>row(t)).join('')}</ul>`:''}
     <div class="row">
       <button class="lnk" data-addto="${esc(m.id)}">+ משימה כאן</button>
-      ${s.d.length?`<button class="lnk" data-open="${esc(m.id)}" aria-expanded="${isOpen}">${isOpen?'הסתרת מה שבוצע':'בוצעו ('+s.d.length+')'}</button>`:''}
     </div>
+    ${s.d.length?`<h3 class="sec-t done-t">מה כבר עשיתי</h3><ul>${[...s.d].sort((x,y)=>(y.doneAt||0)-(x.doneAt||0)).map(t=>row(t)).join('')}</ul>`:''}
   </div>`;
 }
 
