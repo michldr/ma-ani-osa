@@ -178,6 +178,7 @@ dialog textarea{min-height:64px;resize:vertical}
   <p id="status"></p>
   <main id="list"></main>
   <button id="newMot" type="button">+ מוטיבציה חדשה</button>
+  <p id="who" style="text-align:center;color:var(--mut);font-size:14px;margin:18px 0 0"></p>
   <div class="foot"><button class="lnk" id="impBtn" type="button">ייבוא נתונים</button><button class="lnk" id="out" type="button">יציאה</button></div>
 </div>
 
@@ -522,6 +523,7 @@ onAuthStateChanged(auth,u=>{
   uid=u?.uid||null;db=uid?api:null;
   $('auth').hidden=!!u;$('app').hidden=!u;
   if(!u){$('apass').value='';return}
+  $('who').textContent='מחוברת בתור '+(u.email||'');
   $('sum').textContent='טוען…';render();
   clearTimeout(slow);slow=setTimeout(()=>{if(!(loaded.m&&loaded.t))$('status').textContent='הטעינה מתעכבת. בודקת את החיבור…'},10000);
   const fail=()=>{$('status').textContent='לא הצלחתי לקרוא את הנתונים. נסי לרענן.'};
