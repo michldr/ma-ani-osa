@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // המשימות עצמן: רק מיכל, אחרי כניסה עם הסיסמה
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // תיבת כניסה למיוז: מי שיש לו את הכתובת הסודית יכול רק להוסיף משימות
+    match /inbox/{key} {
+      function mine() {
+        return request.auth != null && resource.data.uid == request.auth.uid;
+      }
+      function shape() {
+        return request.auth != null
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['uid', 'mots', 'created'])
+          && request.resource.data.mots is list;
+      }
+      allow get: if true;
+      allow create: if key.matches('[A-Za-z0-9]{40}') && shape();
+      allow update: if mine() && shape();
+      allow delete: if mine();
+
+      match /items/{item} {
+        function box() {
+          return /databases/$(database)/documents/inbox/$(key);
+        }
+        function owner() {
+          return request.auth != null && get(box()).data.uid == request.auth.uid;
+        }
+        function text(f, max) {
+          return !(f in request.resource.data)
+            || (request.resource.data[f] is string && request.resource.data[f].size() <= max);
+        }
+        allow read: if exists(box());
+        allow create: if exists(box())
+          && request.resource.data.keys().hasOnly(['title', 'mot', 'note', 'min'])
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && text('title', 200) && text('mot', 80) && text('note', 500)
+          && (!('min' in request.resource.data)
+            || (request.resource.data.min is int
+              && request.resource.data.min >= 0 && request.resource.data.min <= 1440));
+        allow update, delete: if owner();
+      }
+    }
+  }
+}
